@@ -71,7 +71,7 @@ function TestimonialAvatar({
 
 export function TestimonialsSection() {
   return (
-    <section aria-labelledby="testemunhos-titulo" className="py-20 sm:py-28 bg-white">
+    <section aria-labelledby="testemunhos-titulo" className="py-20 sm:py-28 bg-[#F8FAFC]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-14">
           <h2
@@ -90,7 +90,7 @@ export function TestimonialsSection() {
           {TESTIMONIALS.map((item) => (
             <figure
               key={item.name}
-              className="bg-[#F8FAFC] rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-7"
+              className="bg-white rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-7"
             >
               <blockquote className="text-sm sm:text-base text-[#0F172A] leading-relaxed">
                 “{item.quote}”

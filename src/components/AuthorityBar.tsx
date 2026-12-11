@@ -7,11 +7,11 @@ const AUTHORITY_ITEMS = [
   },
   {
     icon: ShieldCheck,
-    label: 'Encriptação SSL e Conformidade RGPD',
+    label: 'Encriptação SSL e conformidade com o RGPD',
   },
   {
     icon: MessageSquare,
-    label: 'Integração Nativa WhatsApp',
+    label: 'Integração nativa com WhatsApp',
   },
   {
     icon: MapPin,
@@ -23,10 +23,10 @@ export function AuthorityBar() {
   return (
     <section
       aria-label="Garantias técnicas e de segurança"
-      className="bg-[#F1F5F9] py-12 sm:py-14"
+      className="bg-white py-10 sm:py-12"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           {AUTHORITY_ITEMS.map((item) => {
             const Icon = item.icon;
             return (

@@ -26,14 +26,13 @@ export default function App() {
       <TopBar onRequestDemo={handleScrollToForm} />
 
       <main className="flex-1">
-        <section className="bg-[#0F172A] text-white pt-10 pb-20 sm:pt-14 sm:pb-28">
+        <section className="bg-[#0F172A] text-white pt-10 pb-16 sm:pt-12 sm:pb-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-4xl mx-auto text-center space-y-5 mb-12 sm:mb-16">
-              <h1 className="font-display text-[clamp(1.875rem,3.6vw,3.25rem)] font-extrabold tracking-tight text-white text-balance leading-[1.12]">
-                Acabe com as faltas sem aviso e tenha o seu próprio sistema de marcações com
-                lembretes no WhatsApp.
+            <div className="max-w-3xl mx-auto text-center space-y-4 mb-10 sm:mb-12">
+              <h1 className="font-display text-[clamp(1.85rem,3.4vw,3rem)] font-extrabold tracking-tight text-white text-balance leading-[1.15]">
+                Uma agenda só sua, com confirmações no WhatsApp.
               </h1>
-              <p className="text-base sm:text-lg text-slate-200 max-w-3xl mx-auto leading-relaxed">
+              <p className="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed">
                 Ao contrário das plataformas partilhadas onde milhares de negócios misturam dados no
                 mesmo portal, a sua clínica ou espaço recebe uma agenda exclusiva, isolada e 100%
                 sob o seu controlo.
@@ -51,11 +50,11 @@ export default function App() {
           </div>
         </section>
 
+        <AuthorityBar />
+
         <ComparisonSection />
 
         <BenefitsSection />
-
-        <AuthorityBar />
 
         <TestimonialsSection />
 

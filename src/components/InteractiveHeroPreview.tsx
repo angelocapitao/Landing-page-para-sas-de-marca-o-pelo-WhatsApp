@@ -91,149 +91,109 @@ export function InteractiveHeroPreview() {
       {/* Interactive Stage */}
       <div className="p-5 sm:p-7 flex-1 flex flex-col justify-between bg-white rounded-b-2xl">
         {activeTab === 'agenda' ? (
-          <div className="space-y-5">
-            {/* Agenda Header */}
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="font-display text-base sm:text-lg font-bold text-[#0F172A]">
-                  Marcações de amanhã: sábado, 12 de dezembro
-                </h2>
-                <p className="text-xs sm:text-sm text-[#334155] mt-0.5">
-                  Clínica FisioMar, Sala 1 e Sala 2 em ambiente isolado no Supabase
-                </p>
-              </div>
-              <div className="text-right tabular-nums">
-                <span className="text-xs font-semibold text-[#0F172A]">
+          <div className="flex flex-col justify-between h-full space-y-4">
+            <div className="space-y-4">
+              {/* Agenda Header */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="font-display text-base font-bold text-[#0F172A]">
+                    Marcações de amanhã, 12 de dezembro
+                  </h2>
+                  <p className="text-xs text-[#334155] mt-0.5">
+                    Clínica FisioMar em ambiente isolado no Supabase
+                  </p>
+                </div>
+                <span className="text-xs font-semibold text-[#0F172A] tabular-nums">
                   {confirmedCount} de 3 confirmadas
                 </span>
               </div>
-            </div>
 
-            {/* Appointments List */}
-            <div className="space-y-2">
-              {/* Row 1 */}
-              <div className="p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#F8FAFC]">
-                <div className="flex items-center gap-4">
-                  <span className="font-mono text-sm font-semibold text-[#0F172A] tabular-nums w-12 shrink-0">
-                    09:30
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-[#0F172A]">Tiago Mendes</p>
-                    <p className="text-xs text-[#334155]">Sessão de Fisioterapia (45 min)</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-800 shrink-0" aria-hidden="true" />
-                  <span>Confirmado via WhatsApp</span>
-                </div>
-              </div>
-
-              {/* Row 2 (Interactive Linked Row) */}
-              {simState !== 'rescheduled' && (
-                <div className="p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#F1F5F9]">
-                  <div className="flex items-center gap-4">
+              {/* Compact 3-Row Appointments List */}
+              <div className="space-y-2.5">
+                {/* Row 1 */}
+                <div className="px-4 py-3 rounded-xl flex items-center justify-between gap-3 bg-[#F8FAFC]">
+                  <div className="flex items-center gap-3.5 min-w-0">
                     <span className="font-mono text-sm font-semibold text-[#0F172A] tabular-nums w-12 shrink-0">
-                      10:30
+                      09:30
                     </span>
-                    <div>
-                      <p className="text-sm font-semibold text-[#0F172A]">Beatriz Costa</p>
-                      <p className="text-xs text-[#334155]">Avaliação Postural com a Dra. Sofia</p>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-[#0F172A] truncate">Tiago Mendes</p>
+                      <p className="text-xs text-[#334155] truncate">Sessão de Fisioterapia</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-800 shrink-0">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-800 shrink-0" aria-hidden="true" />
+                    <span>Confirmado</span>
+                  </div>
+                </div>
+
+                {/* Row 2 (Interactive Linked Row) */}
+                <div className="px-4 py-3 rounded-xl flex flex-wrap items-center justify-between gap-3 bg-[#F1F5F9]">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <span className="font-mono text-sm font-semibold text-[#0F172A] tabular-nums w-12 shrink-0">
+                      {simState === 'rescheduled' ? newTime : '10:30'}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-[#0F172A] truncate">Beatriz Costa</p>
+                      <p className="text-xs text-[#334155] truncate">Avaliação Postural</p>
+                    </div>
+                  </div>
+                  <div className="shrink-0">
                     {simState === 'confirmed' ? (
                       <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
                         <CheckCircle2
                           className="w-4 h-4 text-emerald-800 shrink-0"
                           aria-hidden="true"
                         />
-                        <span>Confirmado via WhatsApp</span>
+                        <span>Confirmado</span>
+                      </div>
+                    ) : simState === 'rescheduled' ? (
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
+                        <CalendarClock
+                          className="w-4 h-4 text-emerald-800 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>Remarcada ({newTime})</span>
                       </div>
                     ) : (
-                      <div className="flex items-center gap-3 flex-wrap">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-900">
-                          <Clock className="w-3.5 h-3.5 text-amber-800 shrink-0" aria-hidden="true" />
-                          <span>Lembrete enviado (24h)</span>
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => setActiveTab('whatsapp')}
-                          className="text-xs font-semibold text-[#0F172A] underline underline-offset-4 hover:text-[#334155] cursor-pointer whitespace-nowrap min-h-[44px] inline-flex items-center focus-visible:outline-2 focus-visible:outline-[#0F172A]"
-                        >
-                          Simular resposta
-                        </button>
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-900">
+                        <Clock className="w-3.5 h-3.5 text-amber-800 shrink-0" aria-hidden="true" />
+                        <span>Lembrete enviado</span>
                       </div>
                     )}
                   </div>
                 </div>
-              )}
 
-              {/* Row 3 */}
-              <div className="p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#F8FAFC]">
-                <div className="flex items-center gap-4">
-                  <span className="font-mono text-sm font-semibold text-[#0F172A] tabular-nums w-12 shrink-0">
-                    11:30
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-[#0F172A]">Manuel Oliveira</p>
-                    <p className="text-xs text-[#334155]">Reabilitação Desportiva (45 min)</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-800 shrink-0" aria-hidden="true" />
-                  <span>Confirmado via WhatsApp</span>
-                </div>
-              </div>
-
-              {/* Row 4 (Updated slot if rescheduled) */}
-              <div className="p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#F8FAFC]">
-                <div className="flex items-center gap-4">
-                  <span className="font-mono text-sm font-semibold text-[#0F172A] tabular-nums w-12 shrink-0">
-                    {simState === 'rescheduled' ? newTime : '14:30'}
-                  </span>
-                  <div>
-                    {simState === 'rescheduled' ? (
-                      <>
-                        <p className="text-sm font-semibold text-[#0F172A]">Beatriz Costa</p>
-                        <p className="text-xs text-[#334155]">
-                          Avaliação Postural, remarcada pelo cliente
-                        </p>
-                      </>
-                    ) : (
-                      <>
-                        <p className="text-sm font-semibold text-[#334155]">Horário disponível</p>
-                        <p className="text-xs text-[#334155]">Aberto para marcação direta</p>
-                      </>
-                    )}
-                  </div>
-                </div>
-                <div>
-                  {simState === 'rescheduled' ? (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
-                      <CalendarClock
-                        className="w-4 h-4 text-emerald-800 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>Remarcada via WhatsApp</span>
+                {/* Row 3 */}
+                <div className="px-4 py-3 rounded-xl flex items-center justify-between gap-3 bg-[#F8FAFC]">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <span className="font-mono text-sm font-semibold text-[#0F172A] tabular-nums w-12 shrink-0">
+                      11:30
                     </span>
-                  ) : (
-                    <span className="text-xs font-medium text-[#334155]">Disponível</span>
-                  )}
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-[#0F172A] truncate">Manuel Oliveira</p>
+                      <p className="text-xs text-[#334155] truncate">Reabilitação Desportiva</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-800 shrink-0">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-800 shrink-0" aria-hidden="true" />
+                    <span>Confirmado</span>
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Helper Prompt */}
-            <div className="pt-1 flex flex-wrap items-center justify-between gap-3 text-xs text-[#334155]">
+            <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs text-[#334155]">
               <span>
-                Os clientes confirmam ou remarcam diretamente no WhatsApp sem precisar de ligar.
+                Os clientes confirmam diretamente no WhatsApp sem precisar de ligar.
               </span>
               <button
                 type="button"
                 onClick={() => setActiveTab('whatsapp')}
                 className="font-semibold text-[#0F172A] underline underline-offset-4 hover:text-[#334155] cursor-pointer whitespace-nowrap min-h-[44px] inline-flex items-center focus-visible:outline-2 focus-visible:outline-[#0F172A]"
               >
-                Ver mensagem automática WhatsApp
+                Simular resposta no WhatsApp
               </button>
             </div>
           </div>
