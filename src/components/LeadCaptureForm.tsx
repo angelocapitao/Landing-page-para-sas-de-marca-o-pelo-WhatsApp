@@ -4,7 +4,6 @@ import { saveInitialLead } from '../lib/leadSession';
 
 interface LeadCaptureFormProps {
   nameInputRef: RefObject<HTMLInputElement | null>;
-  onSuccessNavigate: () => void;
 }
 
 interface FormErrors {
@@ -20,7 +19,7 @@ const BUSINESS_TYPES = [
   'Outro Serviço Local',
 ] as const;
 
-export function LeadCaptureForm({ nameInputRef, onSuccessNavigate }: LeadCaptureFormProps) {
+export function LeadCaptureForm({ nameInputRef }: LeadCaptureFormProps) {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [businessType, setBusinessType] = useState('');
@@ -58,7 +57,6 @@ export function LeadCaptureForm({ nameInputRef, onSuccessNavigate }: LeadCapture
         submittedAt: new Date().toISOString(),
       });
       setSubmitted(true);
-      onSuccessNavigate();
     }
   };
 

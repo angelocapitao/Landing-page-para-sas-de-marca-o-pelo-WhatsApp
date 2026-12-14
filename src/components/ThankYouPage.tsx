@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2, Check } from 'lucide-react';
+import { TopBar } from './TopBar';
 import {
   getInitialLead,
   saveQualification,
@@ -8,7 +9,7 @@ import {
 } from '../lib/leadSession';
 
 interface ThankYouPageProps {
-  onNavigateHome: () => void;
+  onNavigate: (path: '/' | '/diagnostico') => void;
 }
 
 const CONCERN_OPTIONS = [
@@ -18,7 +19,7 @@ const CONCERN_OPTIONS = [
   'Custos escondidos ou fidelizações obrigatórias',
 ] as const;
 
-export function ThankYouPage({ onNavigateHome }: ThankYouPageProps) {
+export function ThankYouPage({ onNavigate }: ThankYouPageProps) {
   const [initialLead] = useState<InitialLeadData | null>(() => getInitialLead());
   const [contactFallback, setContactFallback] = useState('');
   const [situation, setSituation] = useState<CurrentSituationOption | ''>('');
@@ -59,25 +60,7 @@ export function ThankYouPage({ onNavigateHome }: ThankYouPageProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] overflow-x-hidden">
-      {/* Minimalist Header */}
-      <header className="w-full bg-[#0F172A]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <span className="font-display text-base sm:text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0">
-            AgendaPrivada PT
-          </span>
-
-          <a
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateHome();
-            }}
-            className="text-xs sm:text-sm font-medium text-slate-200 hover:text-white underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 min-h-[44px] inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            Voltar à página inicial
-          </a>
-        </div>
-      </header>
+      <TopBar currentPath="/obrigado" onNavigate={onNavigate} />
 
       <main className="flex-1 py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto space-y-8">
@@ -130,7 +113,7 @@ export function ThankYouPage({ onNavigateHome }: ThankYouPageProps) {
                 <div className="pt-2">
                   <button
                     type="button"
-                    onClick={onNavigateHome}
+                    onClick={() => onNavigate('/')}
                     className="inline-flex items-center justify-center px-6 py-3 bg-[#0F172A] hover:bg-[#334155] text-white font-display font-semibold text-sm rounded-sm transition-colors duration-150 cursor-pointer min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A]"
                   >
                     Voltar à página inicial

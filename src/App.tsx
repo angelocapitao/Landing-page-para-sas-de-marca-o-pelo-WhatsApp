@@ -8,6 +8,7 @@ import { AuthorityBar } from './components/AuthorityBar';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { ClosingBanner } from './components/ClosingBanner';
 import { ThankYouPage } from './components/ThankYouPage';
+import { DiagnosticoPage } from './components/DiagnosticoPage';
 
 function normalizePath(pathname: string): string {
   const trimmed = pathname.replace(/\/+$/, '');
@@ -29,7 +30,7 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const navigateTo = (path: '/' | '/obrigado') => {
+  const navigateTo = (path: '/' | '/diagnostico') => {
     const normalized = normalizePath(path);
     if (normalizePath(window.location.pathname) !== normalized) {
       window.history.pushState({}, '', normalized);
@@ -48,13 +49,17 @@ export default function App() {
     }
   };
 
+  if (currentPath === '/diagnostico') {
+    return <DiagnosticoPage onNavigate={navigateTo} />;
+  }
+
   if (currentPath === '/obrigado') {
-    return <ThankYouPage onNavigateHome={() => navigateTo('/')} />;
+    return <ThankYouPage onNavigate={navigateTo} />;
   }
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#0F172A] overflow-x-hidden">
-      <TopBar onRequestDemo={handleScrollToForm} />
+      <TopBar currentPath="/" onNavigate={navigateTo} />
 
       <main className="flex-1">
         <section className="bg-[#0F172A] text-white pt-10 pb-16 sm:pt-12 sm:pb-20">
@@ -75,10 +80,7 @@ export default function App() {
                 <InteractiveHeroPreview />
               </div>
               <div className="lg:col-span-5">
-                <LeadCaptureForm
-                  nameInputRef={nameInputRef}
-                  onSuccessNavigate={() => navigateTo('/obrigado')}
-                />
+                <LeadCaptureForm nameInputRef={nameInputRef} />
               </div>
             </div>
           </div>
