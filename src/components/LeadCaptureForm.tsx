@@ -1,8 +1,10 @@
 import { useState, type FormEvent, type RefObject } from 'react';
 import { CheckCircle2, Phone, Copy, Check } from 'lucide-react';
+import { saveInitialLead } from '../lib/leadSession';
 
 interface LeadCaptureFormProps {
   nameInputRef: RefObject<HTMLInputElement | null>;
+  onSuccessNavigate: () => void;
 }
 
 interface FormErrors {
@@ -18,7 +20,7 @@ const BUSINESS_TYPES = [
   'Outro Serviço Local',
 ] as const;
 
-export function LeadCaptureForm({ nameInputRef }: LeadCaptureFormProps) {
+export function LeadCaptureForm({ nameInputRef, onSuccessNavigate }: LeadCaptureFormProps) {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [businessType, setBusinessType] = useState('');
@@ -49,7 +51,14 @@ export function LeadCaptureForm({ nameInputRef }: LeadCaptureFormProps) {
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length === 0) {
+      saveInitialLead({
+        fullName: fullName.trim(),
+        phone: phone.trim(),
+        businessType,
+        submittedAt: new Date().toISOString(),
+      });
       setSubmitted(true);
+      onSuccessNavigate();
     }
   };
 
